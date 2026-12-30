@@ -18,7 +18,10 @@ class Board:
     
     def create_cards(self):
         # Sorted, so the same seed gives the same board on any computer.
-        image_files = self.images_dir.glob("*.png")
+
+        image_files = list(self.images_dir.glob("*.png"))  
+        if self.size % 2 != 0:
+            raise ValueError("Board size must be even.")
         num_pairs = self.size // 2
 
         if len(image_files) < num_pairs:

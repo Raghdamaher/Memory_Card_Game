@@ -6,9 +6,6 @@ from player import validate_name
 
 # Difficulty name -> (rows, columns)
 DIFFICULTIES = {"Easy": (3, 4), "Medium": (4, 4), "Hard": (4, 6)}
-
-# Board size -> score multiplier
-# Board size -> starting score
 START_SCORES = {12: 1500, 16: 4000, 24: 12000}
 
 
@@ -53,7 +50,7 @@ class Game:
 
         if len(self.selected_cards) == 1:
             return SelectResult.FIRST
-
+        # second card
         self.attempts += 1
         return self.check_match()
 
@@ -61,12 +58,11 @@ class Game:
         """Compare the two selected cards."""
         card1, card2 = self.selected_cards
         if card1.value != card2.value:
-            self.points = max(0, self.points - 50)
             return SelectResult.MISMATCH
 
-        self.points += 100
         card1.match()
         card2.match()
+
         self.matched_pairs += 1
         self.selected_cards.clear()
 

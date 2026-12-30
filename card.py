@@ -15,8 +15,6 @@ class Card:
 
     def match(self):
         self.is_matched = True
-        self.is_revealed = True
-
     def reset(self):
         self.is_revealed = False
         self.is_matched = False

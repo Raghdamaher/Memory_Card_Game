@@ -18,7 +18,7 @@ class Board:
     
     def create_cards(self):
         # Sorted, so the same seed gives the same board on any computer.
-        image_files = sorted(self.images_dir.glob("*.png"))
+        image_files = self.images_dir.glob("*.png")
         num_pairs = self.size // 2
 
         if len(image_files) < num_pairs:
@@ -48,12 +48,9 @@ class Board:
 
     def is_valid_selection(self, position):
         card = self.get_card(position)
-        return (card is not None
+        return (card is not None # card can be None if the position is invalid, out of range, or the GUI passes an incorrect index.
                 and not card.is_matched
                 and not card.is_revealed)
-
-    def get_unmatched_cards(self):
-        return [card for card in self.cards if not card.is_matched]
 
     def is_complete(self):
         return all(card.is_matched for card in self.cards)

@@ -5,20 +5,17 @@ from card import Card
 
 
 class Board:
-    def __init__(self, rows, cols, rng=None):
+    def __init__(self, rows, cols,rng=None):
         self.rows = rows
         self.cols = cols
         self.size = rows * cols
         self.cards = []
         self.rng = rng or random.Random()
 
-        if self.size % 2 != 0:
-            raise ValueError("Board size must be even.")
-
         self.images_dir = Path(__file__).parent / "images"
         self.create_cards()
         self.shuffle_cards()
-
+    
     def create_cards(self):
         # Sorted, so the same seed gives the same board on any computer.
         image_files = sorted(self.images_dir.glob("*.png"))
@@ -30,9 +27,19 @@ class Board:
         for image_path in self.rng.sample(image_files, num_pairs):
             for _ in range(2):
                 self.cards.append(Card(image_path.stem, str(image_path)))
-
     def shuffle_cards(self):
+        """Shuffle until no matching cards are side by side."""
         self.rng.shuffle(self.cards)
+        while self.size > 2 and self.has_adjacent_pair():
+            self.rng.shuffle(self.cards)
+
+    def has_adjacent_pair(self):
+        for i, card in enumerate(self.cards):
+            if (i + 1) % self.cols != 0 and card.value == self.cards[i + 1].value:
+                return True
+            if i + self.cols < self.size and card.value == self.cards[i + self.cols].value:
+                return True
+        return False
 
     def get_card(self, position):
         if 0 <= position < len(self.cards):

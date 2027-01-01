@@ -41,15 +41,84 @@ On some systems, use `python3` instead of `python`.
 3. If the two cards match, they are marked as matched. If not, they are hidden again.
 4. Continue until every pair is found.
 
-## Scoring
+## Scoring System
 
+The scoring system evaluates the player's performance based on two factors: completion time and the number of incorrect matches (mismatches).
+
+Each difficulty level has a different starting score:
+
+| Difficulty | Number of Cards | Starting Score |
+|---|---:|---:|
+| Easy | 12 | 1,500 |
+| Medium | 16 | 4,000 |
+| Hard | 24 | 12,000 |
+
+### Scoring Formula
+
+```python
+score = max(0, starting_score - elapsed_time - (15 * mismatches))
 ```
-score = 1500 - elapsed seconds - (15 × mismatches)
+
+### How Is the Score Calculated?
+
+- **Starting Score:** The player starts with a predefined score depending on the selected difficulty.
+- **Timer Start:** The timer does not start when the game window opens. It starts automatically when the player makes their first valid card selection (first click). Time spent before the first click is not counted.
+- **Time Penalty:** One point is deducted for every second elapsed from the first valid click until the final pair is matched.
+- **Mismatch Penalty:** 15 points are deducted for every incorrect pair of cards (two cards with different values).
+- **Successful Matches:** Correctly matching two cards does not directly increase or decrease the score. It simply avoids a mismatch penalty.
+- **Minimum Score:** The final score can never drop below zero. If the calculated score is negative, it is set to zero.
+
+### How Are Mismatches Calculated?
+
+A mismatch occurs when the player selects two cards with different values.
+
+The number of mismatches is calculated using:
+
+```python
+mismatches = attempts - matched_pairs
 ```
 
-The score never drops below 0. Matching a pair does not reduce it.
+Where:
+- `attempts`: Total number of pairs the player has selected.
+- `matched_pairs`: Number of successfully matched pairs.
 
-For example, finishing in 60 seconds with 4 mismatches gives 1500 - 60 - 60 = **1380**.
+Each attempt consists of selecting two cards.
+
+### Example: Easy Difficulty
+
+Suppose a player:
+- Completes the game in 60 seconds (counted from the first valid card selection).
+- Makes 4 mismatches.
+- Successfully matches all 6 pairs.
+
+The calculation is:
+
+```python
+starting_score = 1500
+elapsed_time = 60
+attempts = 10
+matched_pairs = 6
+
+mismatches = attempts - matched_pairs
+mismatches = 10 - 6 = 4
+
+score = max(0, 1500 - 60 - (15 * 4))
+score = 1380
+```
+
+**Final Score: 1,380 points**
+
+### Scoring Strategy
+
+The scoring system encourages players to balance speed and accuracy:
+
+- Complete the game faster to reduce time penalties.
+- Avoid incorrect matches to reduce mismatch penalties.
+- Find the right balance between speed and accuracy.
+
+Higher difficulty levels provide higher starting scores to reflect the increased number of cards and the greater challenge.
+
+**The fewer mistakes and the less time a player takes, the higher their final score.**
 
 ## Player names
 

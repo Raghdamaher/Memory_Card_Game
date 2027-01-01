@@ -34,7 +34,6 @@ class Game:
         self.end_time = None
 
     def select_card(self, position):
-        """Try to reveal a card and report what happened."""
         # Two selected cards means a mismatch is waiting to hide.
         waiting_to_hide = len(self.selected_cards) == 2
         if waiting_to_hide or not self.board.is_valid_selection(position):
